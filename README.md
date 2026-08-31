@@ -289,7 +289,7 @@ Run `python "Gantt Chart.py"` to generate and view `gantt_chart.png`.
 
 ## 📄 License & Acknowledgments
 
-- **Developer**: Krupal Patel
+- **Developer**: Krupal Bhavsar
 - **Repository**: [Krupal9265/Smart-Expense-Analyzer-And-Budget-Prediction](https://github.com/Krupal9265/Smart-Expense-Analyzer-And-Budget-Prediction)
 - Developed as a comprehensive Final Year Data Science & Full-Stack Machine Learning Project.
 
