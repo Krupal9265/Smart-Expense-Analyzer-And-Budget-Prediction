@@ -1,0 +1,4 @@
+step 1 : generate file
+step 2 : convert into wide format
+step 3 : create lag feature 
+step 4 : train model

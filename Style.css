@@ -1,0 +1,584 @@
+/* =================================
+   HIDE STREAMLIT DEFAULT MENU
+================================= */
+header { visibility: hidden; }
+footer { visibility: hidden; }
+#MainMenu { visibility: hidden; }
+
+/* Remove top blank decoration */
+div[data-testid="stDecoration"]  { display: none !important; }
+div[data-testid="stHeader"]      { display: none !important; }
+.stApp > header                  { display: none !important; }
+
+/* Remove password eye icon globally */
+button[data-testid="passwordReveal"] { display: none !important; }
+div[data-testid="InputInstructions"] { display: none !important; }
+
+/* =================================
+   GLOBAL PAGE STYLE
+================================= */
+.stApp {
+    background: linear-gradient(135deg, #f8fafc 0%, #eef4ff 100%);
+    font-family: "Segoe UI", sans-serif;
+}
+
+.block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 1200px;
+}
+
+/* =================================
+   LOGIN PAGE STYLES
+================================= */
+.login-page-wrap {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 14px;
+}
+
+.login-header-only {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+/* .login-card {
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 22px;
+    padding: 28px 28px 24px 28px;
+    box-shadow: 0 18px 45px rgba(37, 99, 235, 0.10);
+    margin-top: 12px;
+    border: 1px solid #dbeafe;
+    backdrop-filter: blur(8px);
+} */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.login-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.login-title {
+    color: #2563eb !important;
+    font-size: 38px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    letter-spacing: -0.5px;
+}
+
+.login-subtitle {
+    color: #639976;
+    font-size: 20px;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.input-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 4px;
+    margin-top: 14px;
+}
+
+/* =================================
+   MODERN BUTTON UI (GLASS + GRADIENT + ANIMATION)
+================================= */
+
+/* Base Button */
+.stButton > button {
+    position: relative;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: #ffffff;
+    border-radius: 14px;
+    border: none;
+    padding: 12px 22px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+}
+
+/* Smooth glow layer */
+.stButton > button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Hover Effect */
+.stButton > button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(79, 70, 229, 0.5);
+}
+
+/* Shine animation on hover */
+.stButton > button:hover::before {
+    opacity: 1;
+    animation: shine 1.2s linear;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Active Click Effect */
+.stButton > button:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* Focus ring */
+.stButton > button:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.25);
+}
+
+/* Disabled */
+.stButton > button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* =================================
+   VARIANTS (Optional Classes)
+================================= */
+
+/* Success Button */
+.btn-success > div > button {
+    background: linear-gradient(135deg, #16a34a, #22c55e) !important;
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35) !important;
+}
+
+/* Danger Button */
+.btn-danger > div > button {
+    background: linear-gradient(135deg, #dc2626, #ef4444) !important;
+    box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35) !important;
+}
+
+/* Secondary Button */
+.btn-secondary > div > button {
+    background: linear-gradient(135deg, #6b7280, #4b5563) !important;
+    box-shadow: 0 6px 18px rgba(107, 114, 128, 0.35) !important;
+}
+
+/* Glass Effect Button */
+.btn-glass > div > button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px);
+    color: #1f2937 !important;
+    border: 1px solid rgba(255,255,255,0.3) !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1) !important;
+}
+
+/* =================================
+   INPUT BOXES
+================================= */
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input {
+    border-radius: 12px !important;
+    border: 1.5px solid #d1d5db !important;
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+    transition: all 0.2s ease;
+    background: #ffffff !important;
+}
+
+.stTextInput input:focus,
+.stNumberInput input:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12) !important;
+    background: white !important;
+}
+
+/* =================================
+   SELECT BOX
+================================= */
+div[data-baseweb="select"] > div {
+    border-radius: 10px !important;
+    border: 1.5px solid #d1d5db !important;
+    background: #f9fafb !important;
+}
+
+/* =================================
+   METRIC CARDS (Streamlit default)
+================================= */
+[data-testid="metric-container"] {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* =================================
+   DATAFRAME
+================================= */
+[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* =================================
+   CHART CONTAINER
+================================= */
+.plotly-graph-div {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* =================================
+   DIVIDER
+================================= */
+hr {
+    border: none;
+    border-top: 1.5px solid #e5e7eb;
+    margin: 10px 0 !important;
+}
+
+/* =================================
+   HEADINGS
+================================= */
+h1, h2, h3, h4 { color: #1f2937; }
+
+/* =================================
+   WELCOME BAR
+================================= */
+.welcome-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border: 1px solid #e5e7eb;
+}
+
+.welcome-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.welcome-icon { font-size: 30px; }
+
+.welcome-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.welcome-sub {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.welcome-badge {
+    background: #dcfce7;
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+}
+
+/* =================================
+   NAVIGATION BUTTONS
+================================= */
+.active-nav-btn > div > button {
+    background: linear-gradient(135deg, #1e40af, #2563eb) !important;
+    color: white !important;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45) !important;
+    transform: translateY(-2px) !important;
+    border-bottom: 3px solid #1e3a8a !important;
+}
+
+.inactive-nav-btn > div > button {
+    background: white !important;
+    color: #374151 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+    border: 1.5px solid #e5e7eb !important;
+}
+
+.inactive-nav-btn > div > button:hover {
+    background: #eff6ff !important;
+    color: #2563eb !important;
+    border-color: #bfdbfe !important;
+}
+
+/* =================================
+   SECTION TITLE
+================================= */
+.section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 14px;
+    border-left: 5px solid #2563eb;
+    padding-left: 12px;
+}
+
+.page-subtitle {
+    color: #6b7280;
+    font-size: 14px;
+    margin-top: -10px;
+    margin-bottom: 16px;
+}
+
+/* =================================
+   FORM CARD
+================================= */
+/*.form-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+}
+
+/* =================================
+   KPI CARDS
+================================= */
+.kpi-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px 24px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    border: 1px solid #e5e7eb;
+    margin-bottom: 16px;
+    transition: transform 0.2s;
+}
+
+.kpi-card:hover { transform: translateY(-3px); }
+
+.kpi-icon { font-size: 28px; margin-bottom: 8px; }
+
+.kpi-label {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.kpi-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+/* Color variants */
+.kpi-green { border-top: 4px solid #16a34a; }
+.kpi-green .kpi-value { color: #16a34a; }
+
+.kpi-red { border-top: 4px solid #dc2626; }
+.kpi-red .kpi-value { color: #dc2626; }
+
+.kpi-blue { border-top: 4px solid #2563eb; }
+.kpi-blue .kpi-value { color: #2563eb; }
+
+.kpi-orange { border-top: 4px solid #f59e0b; }
+.kpi-orange .kpi-value { color: #f59e0b; }
+
+/* =================================
+   BUDGET PROGRESS BAR
+================================= */
+.budget-current {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f0f4ff;
+    border-radius: 10px;
+    padding: 14px 20px;
+    font-size: 15px;
+    color: #374151;
+    border: 1px solid #bfdbfe;
+}
+
+.budget-progress-wrap {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    margin-top: 12px;
+}
+
+.progress-bar-bg {
+    background: #e5e7eb;
+    border-radius: 999px;
+    height: 16px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+/* =================================
+   INFO BOX
+================================= */
+.info-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: #1e40af;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+@media screen and (max-width: 1024px) {
+    .kpi-value { font-size: 20px; }
+}
+
+@media screen and (max-width: 768px) {
+    .stButton > button { font-size: 13px; padding: 9px 12px; }
+    .kpi-card { padding: 16px; }
+    .form-card { padding: 18px 16px; }
+    .welcome-bar { flex-direction: column; gap: 8px; text-align: center; }
+
+    .login-title {
+        font-size: 30px !important;
+    }
+
+    .login-card {
+        padding: 22px 18px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .kpi-value { font-size: 17px; }
+
+    .login-title {
+        font-size: 24px !important;
+    }
+
+    .login-subtitle {
+        font-size: 13px;
+    }
+
+    .login-icon {
+        font-size: 40px;
+    }
+
+    .login-card {
+        padding: 20px 16px;
+        margin-top: 16px;
+    }
+}
+
+/* =================================
+   SUCCESS / ERROR / WARNING / INFO
+   Alert message styling
+================================= */
+
+/* Success - green left border line */
+div[data-testid="stAlert"][data-baseweb="notification"] {
+    border-radius: 12px !important;
+    padding: 14px 18px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+}
+
+/* Success box - green left accent line */
+div[data-testid="stAlert"] [data-baseweb="notification"][kind="positive"],
+.stSuccess > div {
+    border-left: 5px solid #16a34a !important;
+    background: #f0fdf4 !important;
+    color: #166534 !important;
+    border-radius: 12px !important;
+}
+
+/* Target Streamlit's internal success alert */
+div[data-baseweb="notification"] {
+    border-radius: 12px !important;
+}
+
+/* Green line on success specifically */
+[data-testid="stAlert"]:has(svg[data-testid="stAlertDynamicIcon"]) {
+    border-left: 5px solid #16a34a !important;
+    background-color: #f0fdf4 !important;
+    border-radius: 12px !important;
+    padding: 14px 18px !important;
+}
+
+/* Universal alert left-border colors by type */
+div[data-testid="stAlert"] {
+    border-radius: 12px !important;
+    border-left-width: 5px !important;
+    border-left-style: solid !important;
+    padding: 14px 18px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+/* Success  → green */
+div[data-testid="stAlert"].st-success,
+div[data-testid="stAlert"]:has([data-testid="stAlertDynamicIcon"][aria-label*="success"]) {
+    border-left-color: #16a34a !important;
+    background: #f0fdf4 !important;
+    color: #166534 !important;
+}
+
+/* Error    → red */
+div[data-testid="stAlert"]:has([data-testid="stAlertDynamicIcon"][aria-label*="error"]) {
+    border-left-color: #dc2626 !important;
+    background: #fef2f2 !important;
+    color: #991b1b !important;
+}
+
+/* Warning  → amber */
+div[data-testid="stAlert"]:has([data-testid="stAlertDynamicIcon"][aria-label*="warning"]) {
+    border-left-color: #f59e0b !important;
+    background: #fffbeb !important;
+    color: #92400e !important;
+}
+
+/* Info     → blue */
+div[data-testid="stAlert"]:has([data-testid="stAlertDynamicIcon"][aria-label*="info"]) {
+    border-left-color: #2563eb !important;
+    background: #eff6ff !important;
+    color: #1e40af !important;
+}
+
+/* Reset confirm Yes button - make it red/danger style */
+div[data-testid="column"]:has(button[kind="secondary"][data-testid*="confirm_reset"]) button,
+button[key="confirm_reset"] {
+    background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35) !important;
+}
+
+/* Cancel button - grey style */
+button[key="cancel_reset"] {
+    background: linear-gradient(135deg, #6b7280, #4b5563) !important;
+    box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3) !important;
+}
